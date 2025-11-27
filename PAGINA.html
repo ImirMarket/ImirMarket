@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>IMIR MARKET - Servicios Electrónicos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="IMIR MARKET - Venta y soporte de servicios electrónicos: reparación, instalación, mantenimiento y asesoría técnica.">
+    <meta name="keywords" content="IMIR MARKET, servicios electrónicos, reparación, soporte técnico, mantenimiento, instalación">
+    <meta name="author" content="IMIR MARKET">
+
+    <style>
+        /* -------------------- Estilos base -------------------- */
+        :root {
+            --color-principal: #1b74e4;
+            --color-secundario: #0f172a;
+            --color-acento: #facc15;
+            --color-fondo: #0b1120;
+            --color-texto: #e5e7eb;
+            --color-card: #111827;
+            --color-borde: #1f2937;
+            --radio: 12px;
+            --sombra: 0 18px 35px rgba(0, 0, 0, 0.45);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #1f2937 0%, #020617 55%, #000 100%);
+            color: var(--color-texto);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* -------------------- Layout -------------------- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(14px);
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.80));
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .contenedor {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.85rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .logo-icono {
+            width: 34px;
+            height: 34px;
+            border-radius: 30%;
+            background: radial-gradient(circle at 30% 20%, #60a5fa, #1d4ed8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.7);
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .logo-texto-principal {
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            font-size: 1.1rem;
+        }
+
+        .logo-texto-secundario {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #9ca3af;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 1.3rem;
+            list-style: none;
+            font-size: 0.9rem;
+        }
+
+        nav a {
+            position: relative;
+            padding-bottom: 0.1rem;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, #60a5fa, #facc15);
+            transition: width 0.25s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .btn-primario {
+            padding: 0.55rem 1.1rem;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 12px 25px rgba(37, 99, 235, 0.45);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-primario span.icono {
+            font-size: 1.1rem;
+        }
+
+        .btn-primario:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+        }
+
+        /* -------------------- Hero -------------------- */
+        .hero {
+            padding: 3.5rem 0 3rem;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-kicker {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #a5b4fc;
+            margin-bottom: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(30, 64, 175, 0.35);
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            border: 1px solid rgba(129, 140, 248, 0.5);
+        }
+
+        .hero-kicker-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+        }
+
+        .hero-titulo {
+            font-size: clamp(2.1rem, 4vw, 2.9rem);
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-titulo span {
+            background: linear-gradient(to right, #60a5fa, #facc15);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitulo {
+            font-size: 0.98rem;
+            color: #9ca3af;
+            max-width: 34rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .btn-secundario {
+            padding: 0.55rem 1.1rem;
+            border-radius: 999px;
+            background: transparent;
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .hero-confianza {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+
+        .puntos {
+            display: flex;
+        }
+
+        .punto {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #4ade80;
+            margin-right: 3px;
+        }
+
+        /* Tarjeta "tecnológica" derecha */
+        .hero-panel {
+            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.22), transparent 60%),
+                        radial-gradient(circle at bottom right, rgba(250, 204, 21, 0.22), transparent 60%),
+                        #020617;
+            border-radius: 22px;
+            padding: 1.3rem 1.3rem 1.1rem;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            box-shadow: var(--sombra);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-panel-etiqueta {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #9ca3af;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero-panel-titulo {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .hero-panel-texto {
+            font-size: 0.85rem;
+            color: #9ca3af;
+            margin-bottom: 1rem;
+        }
+
+        .hero-panel-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .chip {
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 12px;
+            padding: 0.6rem 0.7rem;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            font-size: 0.8rem;
+        }
+
+        .chip-titulo {
+            font-size: 0.75rem;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.15rem;
+        }
+
+        .chip-valor {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .badge-estado {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 0.7rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            background: rgba(22, 163, 74, 0.14);
+            border: 1px solid rgba(34, 197, 94, 0.7);
+            color: #bbf7d0;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+        }
+
+        .hero-panel-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.74rem;
+            color: #9ca3af;
+        }
+
+        .hero-panel-footer strong {
+            color: #e5e7eb;
+        }
+
+        /* -------------------- Sección servicios -------------------- */
+        section {
+            padding: 2.5rem 0;
+        }
+
+        .section-titulo {
+            font-size: 1.4rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .section-subtitulo {
+            font-size: 0.9rem;
+            color: #9ca3af;
+            margin-bottom: 1.6rem;
+        }
+
+        .grid-servicios {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.2rem;
+        }
+
+        .card {
+            background: var(--color-card);
+            border-radius: var(--radio);
+            padding: 1.1rem 1rem;
+            border: 1px solid var(--color-borde);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top, rgba(96, 165, 250, 0.22), transparent 55%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-contenido {
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-icono {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-titulo {
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+
+        .card-texto {
+            font-size: 0.86rem;
+            color: #9ca3af;
+            margin-bottom: 0.7rem;
+        }
+
+        .card-etiqueta {
+            font-size: 0.74rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.6);
+            display: inline-block;
+            margin-bottom: 0.7rem;
+        }
+
+        .card-footer {
+            font-size: 0.82rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #9ca3af;
+        }
+
+        .card-precio span {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        /* -------------------- Sección planes -------------------- */
+        .grid-planes {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.2rem;
+        }
+
+        .plan {
+            background: radial-gradient(circle at top, rgba(59, 130, 246, 0.22), transparent 55%),
+                        #020617;
+            border-radius: var(--radio);
+            padding: 1.1rem 1rem;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .plan-destacado {
+            border-color: #facc15;
+            box-shadow: 0 20px 40px rgba(234, 179, 8, 0.35);
+        }
+
+        .plan-nombre {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #9ca3af;
+            margin-bottom: 0.4rem;
+        }
+
+        .plan-precio {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .plan-precio span {
+            font-size: 0.75rem;
+            font-weight: 400;
+            color: #9ca3af;
+        }
+
+        .plan-detalle {
+            font-size: 0.85rem;
+            color: #9ca3af;
+            margin-bottom: 0.8rem;
+        }
+
+        .plan-lista {
+            list-style: none;
+            font-size: 0.82rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .plan-lista li {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .plan-lista li::before {
+            content: "✔";
+            font-size: 0.75rem;
+            color: #22c55e;
+        }
+
+        .plan .btn-primario {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* -------------------- Contacto -------------------- */
+        .contacto-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .contacto-info {
+            font-size: 0.9rem;
+            color: #9ca3af;
+        }
+
+        .contacto-info strong {
+            color: #e5e7eb;
+        }
+
+        .contacto-detalle {
+            margin-top: 0.9rem;
+            font-size: 0.85rem;
+        }
+
+        .contacto-detalle p {
+            margin-bottom: 0.25rem;
+        }
+
+        form {
+            background: var(--color-card);
+            border-radius: var(--radio);
+            padding: 1.1rem 1rem;
+            border: 1px solid var(--color-borde);
+            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.55);
+        }
+
+        .campo {
+            margin-bottom: 0.8rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            margin-bottom: 0.25rem;
+            color: #d1d5db;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.55rem 0.6rem;
+            border-radius: 9px;
+            border: 1px solid rgba(75, 85, 99, 0.8);
+            background: rgba(15, 23, 42, 0.9);
+            color: #e5e7eb;
+            font-size: 0.85rem;
+        }
+
+        textarea {
+            min-height: 115px;
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.7);
+        }
+
+        .nota-privacidad {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-bottom: 0.7rem;
+        }
+
+        /* -------------------- Footer -------------------- */
+        footer {
+            border-top: 1px solid rgba(55, 65, 81, 0.8);
+            padding: 1.3rem 0 1.6rem;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.7rem;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+        }
+
+        .footer-links a {
+            font-size: 0.8rem;
+        }
+
+        /* -------------------- Responsive -------------------- */
+        @media (max-width: 900px) {
+            .hero-grid,
+            .contacto-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-grid {
+                gap: 2rem;
+            }
+
+            .hero-panel {
+                order: -1;
+            }
+
+            nav ul {
+                display: none; /* menú simple para versión inicial */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .grid-servicios,
+            .grid-planes {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .grid-servicios,
+            .grid-planes {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- -------------------- HEADER -------------------- -->
+    <header>
+        <div class="contenedor nav">
+            <a href="#inicio" class="logo" aria-label="IMIR MARKET - Inicio">
+                <div class="logo-icono">IM</div>
+                <div>
+                    <div class="logo-texto-principal">IMIR MARKET</div>
+                    <div class="logo-texto-secundario">Servicios electrónicos</div>
+                </div>
+            </a>
+
+            <nav aria-label="Navegación principal">
+                <ul>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#planes">Planes</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <button class="btn-primario" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'});">
+                <span class="icono">⚡</span>
+                Cotizar ahora
+            </button>
+        </div>
+    </header>
+
+    <!-- -------------------- HERO -------------------- -->
+    <main id="inicio">
+        <section class="hero">
+            <div class="contenedor hero-grid">
+                <div>
+                    <div class="hero-kicker">
+                        <span class="hero-kicker-dot"></span>
+                        Soporte electrónico en tiempo real
+                    </div>
+                    <h1 class="hero-titulo">
+                        IMIR MARKET: tu aliado en <span>servicios electrónicos</span>.
+                    </h1>
+                    <p class="hero-subtitulo">
+                        Instalación, reparación y mantenimiento de dispositivos y sistemas electrónicos.
+                        Soluciones rápidas, seguras y 100% orientadas a tus necesidades tecnológicas.
+                    </p>
+
+                    <div class="hero-acciones">
+                        <button class="btn-primario" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'});">
+                            <span class="icono">📩</span>
+                            Solicitar presupuesto
+                        </button>
+                        <button class="btn-secundario" onclick="document.getElementById('servicios').scrollIntoView({behavior:'smooth'});">
+                            Ver servicios
+                        </button>
+                    </div>
+
+                    <div class="hero-confianza">
+                        <div class="puntos">
+                            <span class="punto"></span>
+                            <span class="punto"></span>
+                            <span class="punto"></span>
+                        </div>
+                        <span>Atención a empresas y particulares · Soporte remoto y presencial</span>
+                    </div>
+                </div>
+
+                <!-- Panel derecho -->
+                <aside class="hero-panel" aria-label="Estado de servicios IMIR MARKET">
+                    <div class="badge-estado">
+                        <span class="badge-dot"></span>
+                        Operando 24/7
+                    </div>
+                    <p class="hero-panel-etiqueta">Monitoreo de servicios</p>
+                    <h2 class="hero-panel-titulo">Panel de estado · IMIR MARKET</h2>
+                    <p class="hero-panel-texto">
+                        Visualizamos el estado de tus equipos en tiempo real para anticipar fallas
+                        y minimizar tiempos de inactividad.
+                    </p>
+
+                    <div class="hero-panel-grid">
+                        <div class="chip">
+                            <div class="chip-titulo">Tickets activos</div>
+                            <div class="chip-valor">12 en curso</div>
+                        </div>
+                        <div class="chip">
+                            <div class="chip-titulo">Tiempo medio de respuesta</div>
+                            <div class="chip-valor">&lt; 30 min</div>
+                        </div>
+                        <div class="chip">
+                            <div class="chip-titulo">Satisfacción</div>
+                            <div class="chip-valor">4.9 / 5 ⭐</div>
+                        </div>
+                        <div class="chip">
+                            <div class="chip-titulo">Incidencias resueltas</div>
+                            <div class="chip-valor">+850</div>
+                        </div>
+                    </div>
+
+                    <div class="hero-panel-footer">
+                        <span>Monitor de redes · CCTV · Domótica · Hardware</span>
+                        <span><strong>IMIR MARKET</strong> · Electrónica profesional</span>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- -------------------- SERVICIOS -------------------- -->
+        <section id="servicios">
+            <div class="contenedor">
+                <h2 class="section-titulo">Servicios electrónicos de IMIR MARKET</h2>
+                <p class="section-subtitulo">
+                    Diseñados para cubrir todo el ciclo de vida de tus equipos y sistemas:
+                    instalación, optimización, mantenimiento y soporte.
+                </p>
+
+                <div class="grid-servicios">
+                    <article class="card">
+                        <div class="card-contenido">
+                            <div class="card-icono">🛠</div>
+                            <h3 class="card-titulo">Reparación y diagnóstico</h3>
+                            <p class="card-texto">
+                                Evaluación profesional de fallas en computadoras, notebooks,
+                                consolas, dispositivos IoT y sistemas electrónicos en general.
+                            </p>
+                            <span class="card-etiqueta">Diagnóstico inicial sin compromiso*</span>
+                            <div class="card-footer">
+                                <span class="card-precio">Desde USD 20 <span>por equipo</span></span>
+                                <span>Entrega estimada: 24-72 hs</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-contenido">
+                            <div class="card-icono">🌐</div>
+                            <h3 class="card-titulo">Instalación & configuración</h3>
+                            <p class="card-texto">
+                                Montaje y configuración de redes, CCTV, domótica, sistemas
+                                de audio/video y equipos electrónicos para hogar y empresas.
+                            </p>
+                            <span class="card-etiqueta">Servicio en sitio o remoto</span>
+                            <div class="card-footer">
+                                <span class="card-precio">Desde USD 40 <span>por instalación</span></span>
+                                <span>Incluye asesoría técnica</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-contenido">
+                            <div class="card-icono">💻</div>
+                            <h3 class="card-titulo">Soporte remoto 24/7</h3>
+                            <p class="card-texto">
+                                Asistencia inmediata para incidencias de software, firmware,
+                                conectividad, respaldos y mantenimiento preventivo.
+                            </p>
+                            <span class="card-etiqueta">Ideal para empresas</span>
+                            <div class="card-footer">
+                                <span class="card-precio">Planes mensuales <span>flexibles</span></span>
+                                <span>Respuesta ultra rápida</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- -------------------- PLANES -------------------- -->
+        <section id="planes">
+            <div class="contenedor">
+                <h2 class="section-titulo">Planes de servicio IMIR MARKET</h2>
+                <p class="section-subtitulo">
+                    Elige el plan que mejor se adapte a tu proyecto. También podemos diseñar
+                    un plan personalizado para tu empresa.
+                </p>
+
+                <div class="grid-planes">
+                    <article class="plan">
+                        <h3 class="plan-nombre">Plan Básico</h3>
+                        <p class="plan-precio">USD 39 <span>/ mes</span></p>
+                        <p class="plan-detalle">
+                            Para usuarios individuales, pequeños negocios o emprendimientos.
+                        </p>
+                        <ul class="plan-lista">
+                            <li>Soporte remoto en horarios laborales</li>
+                            <li>2 intervenciones de mantenimiento al mes</li>
+                            <li>Asesoría para compra de equipos</li>
+                        </ul>
+                        <button class="btn-primario">
+                            <span class="icono">📝</span>
+                            Contratar plan básico
+                        </button>
+                    </article>
+
+                    <article class="plan plan-destacado">
+                        <h3 class="plan-nombre">Plan Profesional</h3>
+                        <p class="plan-precio">USD 79 <span>/ mes</span></p>
+                        <p class="plan-detalle">
+                            Ideal para pymes, oficinas y equipos con alta demanda tecnológica.
+                        </p>
+                        <ul class="plan-lista">
+                            <li>Soporte remoto 24/7</li>
+                            <li>4 visitas presenciales al mes*</li>
+                            <li>Monitoreo preventivo de equipos</li>
+                            <li>Prioridad en tiempos de respuesta</li>
+                        </ul>
+                        <button class="btn-primario">
+                            <span class="icono">🚀</span>
+                            Elegir plan profesional
+                        </button>
+                    </article>
+
+                    <article class="plan">
+                        <h3 class="plan-nombre">Plan Empresarial</h3>
+                        <p class="plan-precio">A medida <span>/ proyecto</span></p>
+                        <p class="plan-detalle">
+                            Soluciones personalizadas para empresas, integradores y proyectos
+                            de alta criticidad.
+                        </p>
+                        <ul class="plan-lista">
+                            <li>Acuerdos de nivel de servicio (SLA)</li>
+                            <li>Soporte on-site dedicado</li>
+                            <li>Gestión de inventario y garantías</li>
+                            <li>Capacitaciones y formación técnica</li>
+                        </ul>
+                        <button class="btn-primario">
+                            <span class="icono">📊</span>
+                            Solicitar propuesta
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- -------------------- CONTACTO -------------------- -->
+        <section id="contacto" aria-label="Formulario de contacto IMIR MARKET">
+            <div class="contenedor contacto-layout">
+                <div>
+                    <h2 class="section-titulo">Contacto IMIR MARKET</h2>
+                    <p class="section-subtitulo">
+                        Cuéntanos qué tipo de servicio electrónico necesitas y te responderemos
+                        con una cotización personalizada.
+                    </p>
+
+                    <div class="contacto-info">
+                        <p><strong>¿Qué tipo de proyectos atendemos?</strong></p>
+                        <p>
+                            • Reparación y mantenimiento de equipos<br>
+                            • Instalación de redes, cámaras y sistemas electrónicos<br>
+                            • Soporte remoto y monitoreo preventivo<br>
+                            • Proyectos tecnológicos a medida
+                        </p>
+
+                        <div class="contacto-detalle">
+                            <p><strong>Correo:</strong> imir@imirmarket.com</p>
+                            <p><strong>Teléfono / WhatsApp:</strong> +54 9 11 6859-5660</p>
+                            <p><strong>Horario de atención:</strong> Lunes a Sábado · 9:00 a 19:00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form action="#" method="post">
+                    <div class="campo">
+                        <label for="nombre">Nombre y apellido</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" name="email" placeholder="tuemail@ejemplo.com" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefono">Teléfono / WhatsApp</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="Ej: +54 9 351 000 000">
+                    </div>
+
+                    <div class="campo">
+                        <label for="tipo-servicio">Tipo de servicio</label>
+                        <select id="tipo-servicio" name="tipo-servicio" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="reparacion">Reparación / diagnóstico</option>
+                            <option value="instalacion">Instalación / configuración</option>
+                            <option value="soporte">Soporte remoto</option>
+                            <option value="proyecto">Proyecto empresarial a medida</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="mensaje">Describe tu necesidad</label>
+                        <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos en qué podemos ayudarte..." required></textarea>
+                    </div>
+
+                    <p class="nota-privacidad">
+                        Al enviar este formulario aceptas que IMIR MARKET se ponga en contacto contigo
+                        para brindarte información sobre nuestros servicios. Tus datos serán tratados
+                        de forma confidencial.
+                    </p>
+
+                    <button type="submit" class="btn-primario">
+                        <span class="icono">📨</span>
+                        Enviar mensaje
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- -------------------- FOOTER -------------------- -->
+    <footer>
+        <div class="contenedor footer-grid">
+            <span>© <span id="year"></span> IMIR MARKET · Servicios electrónicos.</span>
+            <div class="footer-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#planes">Planes</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Año automático en el footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
